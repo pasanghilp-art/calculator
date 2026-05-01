@@ -1,0 +1,257 @@
+/* ─────────────────────────────────────────
+   SCIENTIFIC CALCULATOR — Pasang Tamang
+   Light & clean · Nunito + DM Mono
+───────────────────────────────────────── */
+
+:root {
+  --bg:      #f4f6f9;
+  --card:    #ffffff;
+  --text:    #1a1f2e;
+  --muted:   #8892a4;
+  --border:  rgba(0,0,0,0.07);
+  --shadow:  0 2px 12px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --accent:  #3b82f6;
+  --accent2: #2563eb;
+  --green:   #10b981;
+  --orange:  #f59e0b;
+  --red:     #ef4444;
+  --purple:  #8b5cf6;
+  --radius:  10px;
+  --radius-lg: 16px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 60px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App ── */
+.app {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ── Header ── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.app-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.back-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 14px;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+  box-shadow: var(--shadow);
+}
+.back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ── Calculator ── */
+.calc {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+/* ── Display ── */
+.display {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px 14px;
+  margin-bottom: 12px;
+}
+.display-expr {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 18px;
+  text-align: right;
+  margin-bottom: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.display-main {
+  font-family: 'DM Mono', monospace;
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.1;
+  transition: font-size 0.15s;
+}
+.display-main.small  { font-size: 26px; }
+.display-main.xsmall { font-size: 18px; }
+.display-main.error  { color: var(--red); font-size: 20px; }
+
+/* ── History ── */
+.history {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  max-height: 80px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ddd transparent;
+}
+.history-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.history-item:last-child { border-bottom: none; }
+.history-item:hover { color: var(--accent); }
+.history-item strong { color: var(--text); }
+.history-empty {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  padding: 6px;
+  font-weight: 600;
+}
+
+/* ── Mode row ── */
+.mode-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.mode-btn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mode-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.mode-btn:hover:not(.active) { border-color: #ccc; color: var(--text); }
+.clear-hist { margin-left: auto; color: var(--red) !important; }
+.clear-hist:hover { border-color: var(--red) !important; background: #fef2f2 !important; }
+
+/* ── Button grid ── */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+/* ── Buttons ── */
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  height: 46px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+  position: relative;
+  top: 0;
+}
+.btn:hover { top: -1px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.btn:active { top: 1px; box-shadow: none; }
+
+.btn-num {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-num:hover { background: #f8fafc; }
+
+.btn-op {
+  background: #eff6ff;
+  color: var(--accent2);
+  border: 1px solid rgba(37,99,235,0.12);
+}
+.btn-op:hover { background: #dbeafe; }
+
+.btn-sci {
+  background: #faf5ff;
+  color: var(--purple);
+  border: 1px solid rgba(139,92,246,0.12);
+  font-size: 12px;
+}
+.btn-sci:hover { background: #ede9fe; }
+
+.btn-eq {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+  border: none;
+}
+.btn-eq:hover { opacity: 0.9; box-shadow: 0 6px 16px rgba(59,130,246,0.35); }
+
+.btn-clear {
+  background: #fef2f2;
+  color: var(--red);
+  border: 1px solid rgba(239,68,68,0.12);
+}
+.btn-clear:hover { background: #fee2e2; }
+
+.btn-orange {
+  background: #fffbeb;
+  color: var(--orange);
+  border: 1px solid rgba(245,158,11,0.12);
+}
+.btn-orange:hover { background: #fef3c7; }
+
+.btn-green {
+  background: #ecfdf5;
+  color: var(--green);
+  border: 1px solid rgba(16,185,129,0.12);
+}
+.btn-green:hover { background: #d1fae5; }
+
+.btn-wide { grid-column: span 2; }
+
+/* ── Responsive ── */
+@media (max-width: 440px) {
+  .btn { height: 42px; font-size: 13px; }
+  .btn-sci { font-size: 11px; }
+  .display-main { font-size: 32px; }
+}

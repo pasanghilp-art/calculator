@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scientific Calculator — Pasang Tamang</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="app-title">🧮 Scientific Calculator</h1>
+      <a href="https://pasanghilp-art.github.io" class="back-link">← Portfolio</a>
+    </header>
+
+    <!-- Calculator -->
+    <div class="calc">
+
+      <!-- Display -->
+      <div class="display">
+        <div class="display-expr" id="expr"></div>
+        <div class="display-main" id="display">0</div>
+      </div>
+
+      <!-- History -->
+      <div class="history" id="history">
+        <div class="history-empty">Calculation history appears here</div>
+      </div>
+
+      <!-- Mode toggle -->
+      <div class="mode-row">
+        <button class="mode-btn active" data-mode="deg">DEG</button>
+        <button class="mode-btn" data-mode="rad">RAD</button>
+        <button class="mode-btn clear-hist" id="clearHistBtn">Clear History</button>
+      </div>
+
+      <!-- Button grid -->
+      <div class="btn-grid">
+
+        <!-- Row 1: Scientific -->
+        <button class="btn btn-sci" data-sci="sin">sin</button>
+        <button class="btn btn-sci" data-sci="cos">cos</button>
+        <button class="btn btn-sci" data-sci="tan">tan</button>
+        <button class="btn btn-sci" data-sci="log">log</button>
+        <button class="btn btn-sci" data-sci="ln">ln</button>
+
+        <!-- Row 2: Scientific -->
+        <button class="btn btn-sci" data-sci="sqrt">√x</button>
+        <button class="btn btn-sci" data-sci="sq">x²</button>
+        <button class="btn btn-sci" data-sci="cube">x³</button>
+        <button class="btn btn-sci" data-sci="inv">1/x</button>
+        <button class="btn btn-sci" data-sci="pi">π</button>
+
+        <!-- Row 3: Clear -->
+        <button class="btn btn-clear" id="acBtn">AC</button>
+        <button class="btn btn-orange" id="ceBtn">CE</button>
+        <button class="btn btn-orange" id="backBtn">⌫</button>
+        <button class="btn btn-orange" id="signBtn">+/−</button>
+        <button class="btn btn-op" data-op="%">%</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn-num" data-num="7">7</button>
+        <button class="btn btn-num" data-num="8">8</button>
+        <button class="btn btn-num" data-num="9">9</button>
+        <button class="btn btn-op" data-op="÷">÷</button>
+        <button class="btn btn-sci" data-sci="abs">|x|</button>
+
+        <!-- Row 5 -->
+        <button class="btn btn-num" data-num="4">4</button>
+        <button class="btn btn-num" data-num="5">5</button>
+        <button class="btn btn-num" data-num="6">6</button>
+        <button class="btn btn-op" data-op="×">×</button>
+        <button class="btn btn-sci" data-sci="exp">eˣ</button>
+
+        <!-- Row 6 -->
+        <button class="btn btn-num" data-num="1">1</button>
+        <button class="btn btn-num" data-num="2">2</button>
+        <button class="btn btn-num" data-num="3">3</button>
+        <button class="btn btn-op" data-op="−">−</button>
+        <button class="btn btn-green" data-sci="e">e</button>
+
+        <!-- Row 7 -->
+        <button class="btn btn-num btn-wide" data-num="0">0</button>
+        <button class="btn btn-num" id="dotBtn">.</button>
+        <button class="btn btn-op" data-op="+">+</button>
+        <button class="btn btn-eq" id="eqBtn">=</button>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
